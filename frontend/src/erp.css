@@ -1,0 +1,22 @@
+.erp-all{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#7f8da2}.erp-all>div{display:flex;flex-wrap:wrap;gap:6px}
+.erp-yml{margin-top:16px;border:1px solid #e6ebf3;border-radius:9px;background:#fafbfd}
+.erp-yml summary{cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px;font-size:12px;font-weight:600;color:#4d6281}
+.erp-yml summary span{font-weight:400;font-size:11px;color:#97a5b9}
+.erp-yml-body{padding:0 16px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.erp-yml-body pre{width:100%;white-space:pre;overflow:auto}
+.erp-endpoints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.erp-endpoint{padding:16px;gap:9px}.erp-endpoint.mode-fail,.erp-endpoint.mode-http500,.erp-endpoint.mode-timeout{border-color:#f1d9c6;background:#fffcf9}.erp-endpoint.mode-custom{border-color:#d6e2f7}
+.erp-service{font:11px Consolas,monospace;color:#6f84a3;overflow-wrap:anywhere}
+.erp-keys{display:flex;flex-wrap:wrap;gap:5px}.erp-keys span{font-size:10.5px;background:#f2f5fa;color:#71839c;border-radius:4px;padding:3px 6px}.erp-keys b{font:500 10.5px Consolas,monospace;color:#3f679f;margin-right:5px}
+.erp-endpoint p.erp-hint{font-size:10.5px;line-height:1.7;color:#97a4b6;margin:0;flex:0}
+.erp-inline{margin-top:0}.erp-custom{display:flex;flex-direction:column;gap:6px;align-items:flex-end}.erp-custom .asrs-editor{height:150px}
+.erp-endpoint button.erp-preview-toggle{align-self:flex-start;margin-left:0;justify-content:flex-start;padding:0}
+.erp-preview{max-height:220px}
+.erp-filter{margin:16px 0 4px}.erp-filter input{max-width:340px}
+.erp-request{padding:0;overflow:hidden;margin-top:8px}
+.erp-request-head{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;border:0;background:#fff;padding:11px 14px;text-align:left}
+.erp-request-head:hover{background:#f8fafd}.erp-request.open .erp-request-head{background:#f5f8fd;border-bottom:1px solid #e6ecf4}
+.erp-request-head strong{font:600 12.5px Consolas,"Microsoft YaHei",monospace;color:#2f4361}
+.erp-label{font-size:12px;color:#4d6281}
+.erp-request-body{padding:12px 14px}
+@media(max-width:1250px){.erp-endpoints{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.erp-endpoints{grid-template-columns:1fr}}

@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="运维小工具 - 后端" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="local.ops.OpsServer" />
+    <module name="ops-tool" />
+    <option name="VM_PARAMETERS" value="-Dfile.encoding=UTF-8 -Dops.port=8333" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

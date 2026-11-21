@@ -1,0 +1,13 @@
+node_modules/
+dist/
+target/
+.cache/
+.runtime/
+*.log
+*.tmp
+.idea/
+.vscode/
+backend/config.properties
+tempFile/
+testPackageWms/
+test.txt

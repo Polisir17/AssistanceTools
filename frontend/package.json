@@ -1,0 +1,11 @@
+{
+  "name": "ops-tool",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "vite --host 127.0.0.1", "build": "vite build", "preview": "vite preview --host 127.0.0.1", "test": "node tests/api.test.mjs && node tests/sqlFormatter.test.mjs && node tests/jsonDocument.test.mjs && node tests/jsonWorker.test.mjs && node tests/asrsTemplates.test.mjs && node tests/diffEngine.test.mjs" },
+  "dependencies": { "react": "18.3.1", "react-dom": "18.3.1" },
+  "devDependencies": { "@vitejs/plugin-react": "4.3.4", "vite": "4.5.14" },
+  "overrides": { "node-releases": "2.0.19" },
+  "engines": { "node": ">=16.0.0" }
+}

@@ -1,0 +1,15 @@
+// Applied only by this tool; the Android project's build files stay unchanged.
+gradle.beforeProject { project ->
+    project.buildscript.repositories {
+        maven { name 'wmsGoogle'; url 'https://maven.aliyun.com/repository/google' }
+        maven { name 'wmsPublic'; url 'https://maven.aliyun.com/repository/public' }
+        maven { name 'wmsJcenter'; url 'https://maven.aliyun.com/repository/jcenter' }
+        all { repository -> if (!repository.name.startsWith('wms')) remove(repository) }
+    }
+    project.repositories {
+        maven { name 'wmsGoogle'; url 'https://maven.aliyun.com/repository/google' }
+        maven { name 'wmsPublic'; url 'https://maven.aliyun.com/repository/public' }
+        maven { name 'wmsJcenter'; url 'https://maven.aliyun.com/repository/jcenter' }
+        all { repository -> if (!repository.name.startsWith('wms')) remove(repository) }
+    }
+}

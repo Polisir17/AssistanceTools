@@ -1,0 +1,12 @@
+# Copy to config.properties. Never commit your password.
+db.host=127.0.0.1
+db.port=3306
+db.name=hello_world
+db.user=root
+db.password=__SET_PASSWORD__
+# Alternatively set MYSQL_PASSWORD in the launching shell.
+
+# 立库 Mock 调用 WMS /wcs/auth/login 用的 appSecret（也可用环境变量 ASRS_SECRET_<appId>）
+asrs.secret.WCS_ASRS_01=
+asrs.secret.WCS_ASRS_02=
+asrs.secret.WCS_ASRS_03=
