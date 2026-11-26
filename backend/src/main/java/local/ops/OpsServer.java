@@ -78,6 +78,7 @@ public final class OpsServer {
             if (method.equals("GET") && path.equals("/api/packages")) { reply(exchange, 200, packages.snapshot()); return; }
             if (method.equals("GET") && path.equals("/api/asrs")) { reply(exchange, 200, asrs.snapshot()); return; }
             if (method.equals("GET") && path.equals("/api/erp")) { reply(exchange, 200, erp.snapshot()); return; }
+            if (method.equals("GET") && path.equals("/api/testdata")) { reply(exchange, 200, map("esbUrl", TestDataPusher.DEFAULT_ESB, "mesUrl", TestDataPusher.DEFAULT_MES)); return; }
             if (method.equals("GET") && path.equals("/api/erp/request")) {
                 try { reply(exchange, 200, erp.detail(Integer.parseInt(query(exchange.getRequestURI().getRawQuery()).getOrDefault("id", "0")))); }
                 catch (IllegalArgumentException ex) { reply(exchange, 404, map("message", ex.getMessage())); }
@@ -98,6 +99,12 @@ public final class OpsServer {
             if (!"1".equals(exchange.getRequestHeaders().getFirst("X-Ops-Request")) || !validOrigin(exchange.getRequestHeaders().getFirst("Origin"), port)) { reply(exchange, 403, map("message", "请求来源无效，请从本机工具页面操作。")); return; }
             if (path.startsWith("/api/asrs/")) { asrsAction(exchange, path.substring("/api/asrs/".length())); return; }
             if (path.startsWith("/api/erp/")) { erpAction(exchange, path.substring("/api/erp/".length())); return; }
+            if (path.equals("/api/testdata/push")) {
+                Map<String, String> q = query(exchange.getRequestURI().getRawQuery());
+                try { reply(exchange, 200, TestDataPusher.push(q.get("url"), body(exchange))); }
+                catch (IllegalArgumentException ex) { reply(exchange, 400, map("message", ex.getMessage())); }
+                return;
+            }
             if (!windows) { reply(exchange, 400, map("message", "文件读取进程仅支持 Windows。")); return; }
             if (path.equals("/api/packages/wms") || path.equals("/api/packages/app")) {
                 boolean started = packages.start(path.endsWith("/wms") ? "wms" : "app");

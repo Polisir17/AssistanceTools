@@ -15,6 +15,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Packaging checks failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'Fixed-directory export checks failed.' }
 & java -cp "$classes;$testClasses" local.ops.AsrsChecks
 if ($LASTEXITCODE -ne 0) { throw 'ASRS mock checks failed.' }
+& java -cp "$classes;$testClasses" local.ops.TestDataChecks
+if ($LASTEXITCODE -ne 0) { throw 'Test data checks failed.' }
 & (Join-Path $PSScriptRoot 'test-bridge-data.ps1')
 & (Join-Path $PSScriptRoot 'test-formats.ps1')
 Push-Location -LiteralPath (Join-Path $projectRoot 'frontend')

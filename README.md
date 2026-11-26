@@ -137,6 +137,24 @@ WMS 使用 IDEA 当前配置的 Maven 本地仓库 `E:\maven\apache-maven-3.9.10
 - **请求记录**：最多保存 300 条，可按接口、单号筛选，并查看完整请求和应答。同一接口、同一单号已成功推送过时，会标出“重复推送”。页面还显示 Cookie 会话是否来自本 Mock 的登录。
 - 记录只保存在内存中，重启后清空。可通过 VM options `-Dops.erp.port`、`-Dops.erp.bind` 修改端口和监听地址。
 
+## 批量造测试数据
+
+侧栏 **批量造数**，也可直接打开 `/#data`。按业务链路批量调 WMS 的推送接口造**源头单据**，下游单据由 WMS 自己带出；后面的拣货、收货、上下架、过账在 WMS / PDA 上手工做。
+
+| 链路 | 推送接口 | WMS 生成 |
+| --- | --- | --- |
+| 生产领料 → 直接调拨 | MES `PRODUCTION_PICKUP_REPLENISHMENT`（orderType=C01） | SCLL 生产领料单 + CKDB 直接调拨单 |
+| 生产退料 | MES `PRODUCTION_RETURN` | SCTL 生产退料单 |
+| 发货通知 → 销售出库 | ERP `SHIPPING_NOTICE` | 发货通知单 + S2 销售发货单 |
+| 原材料接收 → 采购入库 | ERP `PURCHASE_ORDER`，再 `DELIVERY_ORDER` | 采购订单行 + 送货单条码（按 PO 号 + 行号对上） |
+
+- 生产入库汇报走 MES `PRODUCTIONREPORTFORM`：PB 只造箱码（snType 2），SFC 造栈板码 + 箱码；汇报单号前缀 TRK，箱码 `C<汇报单号>-行-序号`，栈板码 `P<汇报单号>-行`。
+- 报文由页面拼好，经 Java 转发到页面上填的 ERP / MES 推送接口（在 cs 配置里免登录），避免浏览器跨域。默认 ERP `http://localhost:82/uinfor-esb/graph/execute`，MES `http://localhost:82/uinfor-mes/graph/execute`。
+- 工具**不连 Oracle**。工单、仓库、物料、供应商、客户要用测试库已有的：先复制页面上的「前置检查」SQL 到测试库执行，查到后填进表单。物料明细每行写「物料编码 数量」，退料可加第三列批次；每张单据都用同一组物料行。
+- 单号为 `前缀 + yyMMddHHmm + -序号`：领料 `TLL`、退料 `TTL`、发货 `TFH`、采购订单 `TCG`、送货单 `TSH`，条码为 `送货单号-行号-序号`；ERP 分录 ID 用负数。同一分钟重复造同一链路会撞号，页面会提示。
+- 单据逐张推送，失败的不影响后面的，可以中途停止。每张单据可展开查看请求和 WMS 返回。推完后「核对」「清理」SQL 自动切到本批次。清理 SQL 只删推送接口直接写的表；已经在 WMS 上作业过（收货、拣货、过账）的单据不要用它删。
+- 表单内容保存在浏览器 localStorage，推送记录只在当前页面，刷新后清空。不写数据库操作记录。
+
 ## 文本比对
 
 侧栏 **文本比对**，也可直接打开 `/#diff`。参考 Beyond Compare、WinMerge 的左右对照方式：

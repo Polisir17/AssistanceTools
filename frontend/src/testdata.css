@@ -1,0 +1,22 @@
+.td-top{margin-top:20px}.td-top .asrs-base input{width:100%}
+.td-warn{color:#c0623a;font-weight:500}
+.td-chains{display:inline-flex;flex-wrap:wrap;margin:18px 0 0}.td-chains button:disabled{opacity:.55;cursor:default}
+.td-flow{margin-top:12px;font:11.5px/1.7 Consolas,"Microsoft YaHei",monospace;color:#4f6789;background:#f5f8fd;border:1px solid #e7edf7;border-radius:7px;padding:10px 14px}
+.td-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:18px}
+.td-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;align-content:start}
+.td-fields label,.td-lines{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#7f8da2;min-width:0}
+.td-fields small{font-size:10.5px;color:#a0adbf;line-height:1.5}
+.td-lines .asrs-editor{height:230px;font-size:12px}
+.td-numbering{margin-top:14px;font-size:11px;color:#8b99ae}.td-numbering code{font:11.5px Consolas,monospace;color:#3f679f;background:#f2f5fa;border-radius:4px;padding:1px 6px}
+.td-problems{margin:12px 0 0;padding:10px 14px 10px 30px;font-size:11px;line-height:1.8;color:#9c5f39;background:#fff4ed;border-radius:6px}
+.td-actions{margin-top:16px;align-items:flex-start}
+.td-preview{flex:1;min-width:0}.td-preview summary{cursor:pointer;font-size:11.5px;color:#4f7fdc;padding:8px 0}.td-preview .asrs-pre{max-height:360px;overflow:auto;margin-bottom:10px}
+.td-results{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.td-doc{border:1px solid #e3e9f2;border-radius:8px;background:#fff}.td-doc.fail{border-color:#f1d9c6;background:#fffcf9}
+.td-doc summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:12px}
+.td-doc summary strong{font:600 12.5px Consolas,monospace;color:#2f4361}
+.td-msg{color:#7d8da5;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.td-io{padding:0 14px 12px}.td-io .asrs-pre{max-height:300px;overflow:auto}
+.td-sql{margin-top:14px;max-height:460px;overflow:auto;white-space:pre}
+@media(max-width:1100px){.td-form{grid-template-columns:1fr}}
+@media(max-width:600px){.td-fields{grid-template-columns:1fr}}
