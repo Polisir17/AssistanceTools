@@ -29,8 +29,11 @@ function readValues(input, splitSpaces) {
   return values;
 }
 
+// Oracle rejects more than 1000 expressions in one IN list (ORA-01795).
+export const IN_LIST_LIMIT = 1000;
+
 export function formatSqlValues(input, options = {}) {
-  const { quote = 'single', spaces = 'remove', deduplicate = false, multiline = false, parentheses = false, splitSpaces = false } = options;
+  const { quote = 'single', spaces = 'remove', deduplicate = false, multiline = false, parentheses = false, splitSpaces = false, column = 'barcode' } = options;
   try {
     const source = readValues(input, splitSpaces)
       .map((value) => spaces === 'remove' ? value.replace(/[\s\u200b]+/g, '') : value.trim())
@@ -39,10 +42,23 @@ export function formatSqlValues(input, options = {}) {
     const values = deduplicate ? unique : source;
     const wrap = (value) => quote === 'none' ? value : quote === 'double'
       ? `"${value.replace(/"/g, '""')}"` : `'${value.replace(/'/g, "''")}'`;
-    const content = values.map(wrap).join(multiline ? ',\n' : ', ');
-    const output = content && parentheses ? (multiline ? `(\n${content}\n)` : `(${content})`) : content;
-    return { output, count: values.length, total: source.length, duplicates: source.length - unique.length, error: '' };
+    const join = (list) => list.map(wrap).join(multiline ? ',\n' : ', ');
+    const group = (content) => multiline ? `(\n${content}\n)` : `(${content})`;
+    let output;
+    let chunks = values.length ? 1 : 0;
+    if (values.length > IN_LIST_LIMIT) {
+      // Too many for one IN list: emit a full condition, one IN per 1000 values.
+      const field = column.trim() || 'barcode';
+      const parts = [];
+      for (let i = 0; i < values.length; i += IN_LIST_LIMIT) parts.push(`${field} IN ${group(join(values.slice(i, i + IN_LIST_LIMIT)))}`);
+      chunks = parts.length;
+      output = `(\n${parts.join('\nOR ')}\n)`;
+    } else {
+      const content = join(values);
+      output = content && parentheses ? group(content) : content;
+    }
+    return { output, count: values.length, total: source.length, duplicates: source.length - unique.length, chunks, error: '' };
   } catch (error) {
-    return { output: '', count: 0, total: 0, duplicates: 0, error: error.message };
+    return { output: '', count: 0, total: 0, duplicates: 0, chunks: 0, error: error.message };
   }
 }
